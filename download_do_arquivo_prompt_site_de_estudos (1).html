@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Download Seguro - prompt_site_de_estudos_para_concursos (1).txt</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            slate: {
+              850: '#151e2e',
+              900: '#0f172a',
+              950: '#090d16',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Ajustes de rolagem limpa e áreas seguras */
+    body {
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+    }
+    
+    /* Estilização da barra de rolagem da pré-visualização */
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.6);
+      border-radius: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: rgba(71, 85, 105, 0.7);
+      border-radius: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: rgba(100, 116, 139, 0.9);
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between antialiased selection:bg-violet-500/30 selection:text-violet-200">
+
+  <!-- Cabeçalho -->
+  <header class="border-b border-slate-800/80 bg-slate-900/50 backdrop-blur-md sticky top-0 z-10">
+    <div class="max-w-3xl mx-auto px-4 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-violet-600/20 border border-violet-500/30 flex items-center justify-center text-violet-400 shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <path d="M12 18v-6"/>
+            <path d="m9 15 3 3 3-3"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-base font-semibold text-white leading-tight">Transferência de Arquivo</h1>
+          <p class="text-xs text-slate-400">Verificação de integridade e download direto</p>
+        </div>
+      </div>
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+        UTF-8 Íntegro
+      </span>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main class="max-w-3xl w-full mx-auto px-4 py-6 sm:py-10 flex-1 flex flex-col gap-6">
+
+    <!-- Notificação / Mensagem de Feedback (substitui alert) -->
+    <div id="statusToast" class="hidden rounded-xl p-4 border text-sm flex items-start gap-3 transition-all duration-200" role="alert">
+      <div id="statusIcon" class="shrink-0 mt-0.5"></div>
+      <div class="flex-1">
+        <p id="statusTitle" class="font-semibold"></p>
+        <p id="statusDesc" class="text-xs opacity-90 mt-0.5"></p>
+      </div>
+      <button type="button" onclick="hideToast()" class="text-current opacity-60 hover:opacity-100 p-1" aria-label="Fechar aviso">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 6 6 18M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Cartão Principal do Arquivo -->
+    <section class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 sm:p-7 shadow-xl shadow-black/40">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-800">
+        <div class="space-y-1.5 min-w-0">
+          <div class="inline-flex items-center gap-2 text-xs font-medium text-violet-400">
+            <span>ARQUIVO DE TEXTO (.TXT)</span>
+          </div>
+          <h2 class="text-lg sm:text-xl font-bold text-white break-all font-mono">
+            prompt_site_de_estudos_para_concursos (1).txt
+          </h2>
+          <p class="text-sm text-slate-400">
+            Especificação completa do sistema de estudos para concursos públicos.
+          </p>
+        </div>
+      </div>
+
+      <!-- Métricas de Integridade -->
+      <div class="grid grid-cols-3 gap-3 py-5 border-b border-slate-800">
+        <div class="bg-slate-950/60 border border-slate-800/80 rounded-xl p-3 text-center">
+          <span class="block text-xs text-slate-400 mb-1">Caracteres</span>
+          <span id="statChars" class="text-base sm:text-lg font-bold text-white font-mono">0</span>
+        </div>
+        <div class="bg-slate-950/60 border border-slate-800/80 rounded-xl p-3 text-center">
+          <span class="block text-xs text-slate-400 mb-1">Linhas</span>
+          <span id="statLines" class="text-base sm:text-lg font-bold text-white font-mono">0</span>
+        </div>
+        <div class="bg-slate-950/60 border border-slate-800/80 rounded-xl p-3 text-center">
+          <span class="block text-xs text-slate-400 mb-1">Tamanho</span>
+          <span id="statSize" class="text-base sm:text-lg font-bold text-white font-mono">0 KB</span>
+        </div>
+      </div>
+
+      <!-- Ações Principais -->
+      <div class="pt-6 flex flex-col gap-3">
+        <!-- Botão Primário de Download -->
+        <button 
+          id="btnDownload" 
+          type="button"
+          class="w-full py-4 px-6 bg-violet-600 hover:bg-violet-500 active:bg-violet-700 text-white font-semibold rounded-xl shadow-lg shadow-violet-600/25 transition-all flex items-center justify-center gap-3 text-base sm:text-lg cursor-pointer focus:outline-none focus:ring-2 focus:ring-violet-400 focus:ring-offset-2 focus:ring-offset-slate-900"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span>Baixar Arquivo (.txt)</span>
+        </button>
+
+        <!-- Ações Secundárias (Fallback & Cópia) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+          <button 
+            id="btnCopy" 
+            type="button"
+            class="w-full py-3.5 px-4 bg-slate-800 hover:bg-slate-750 active:bg-slate-700 text-slate-200 font-medium rounded-xl border border-slate-700 transition-all flex items-center justify-center gap-2.5 text-sm cursor-pointer focus:outline-none focus:ring-2 focus:ring-slate-400"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+              <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+            </svg>
+            <span id="btnCopyText">Copiar Texto Completo</span>
+          </button>
+
+          <a 
+            id="btnFallbackLink"
+            href="#"
+            download="prompt_site_de_estudos_para_concursos (1).txt"
+            class="w-full py-3.5 px-4 bg-slate-800/60 hover:bg-slate-800 text-slate-300 font-medium rounded-xl border border-slate-700/80 transition-all flex items-center justify-center gap-2.5 text-sm text-center focus:outline-none focus:ring-2 focus:ring-slate-400"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+            </svg>
+            <span>Link Alternativo (Data URI)</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Dica para navegadores embutidos -->
+      <p class="text-xs text-slate-500 mt-4 text-center leading-relaxed">
+        Dica: Se estiver abrindo este link dentro de um aplicativo (WhatsApp, Instagram, Telegram) e o download não iniciar, toque nos três pontinhos e escolha <strong>"Abrir no navegador"</strong> ou use o botão <strong>Copiar Texto</strong>.
+      </p>
+    </section>
+
+    <!-- Seção de Pré-visualização Expansível -->
+    <section class="bg-slate-900/90 border border-slate-800 rounded-2xl overflow-hidden shadow-lg">
+      <button 
+        id="btnTogglePreview" 
+        type="button" 
+        aria-expanded="false"
+        class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-slate-800/50 transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-inset focus:ring-violet-500"
+      >
+        <div class="flex items-center gap-2.5">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-violet-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+          <span class="font-semibold text-sm sm:text-base text-slate-200">Pré-visualizar conteúdo do arquivo</span>
+        </div>
+        <svg id="previewChevron" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-slate-400 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"/>
+        </svg>
+      </button>
+
+      <div id="previewContainer" class="hidden border-t border-slate-800 bg-slate-950/90 p-4 sm:p-5">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-mono text-slate-500">Visualização em modo somente leitura</span>
+          <span class="text-xs font-mono text-slate-500">Codificação: UTF-8</span>
+        </div>
+        <pre id="filePreviewContent" class="font-mono text-xs sm:text-sm text-slate-300 whitespace-pre-wrap break-words max-h-96 overflow-y-auto custom-scrollbar p-3.5 rounded-xl bg-slate-900 border border-slate-800/80 leading-relaxed select-all"></pre>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="max-w-3xl w-full mx-auto px-4 py-6 text-center text-xs text-slate-500">
+    Gerado com preservação integral de caracteres, quebras de linha e codificação UTF-8.
+  </footer>
+
+  <!-- Textarea oculto de apoio para fallback de cópia em ambientes restritos -->
+  <textarea id="hiddenCopyBuffer" class="sr-only" aria-hidden="true" tabindex="-1"></textarea>
+
+  <script>
+    // =========================================================================
+    // CONTEÚDO INTEGRAL E EXATO DO ARQUIVO ANEXADO
+    // Armazenado via JSON string literal para garantir 100% de fidelidade de
+    // quebras de linha (\n), aspas, acentos e pontuação.
+    // =========================================================================
+    const FILE_NAME = "prompt_site_de_estudos_para_concursos (1).txt";
+
+    const RAW_FILE_CONTENT = JSON.parse(
+      "\"Crie um site de estudos para concursos em um \\u00fanico arquivo HTML (HTML, CSS e JavaScript juntos), em portugu\\u00eas do Brasil. Ele deve abrir sem nenhum edital carregado: o usu\\u00e1rio importa o edital que quiser e pode ter v\\u00e1rios editais ao mesmo tempo, cada um com o pr\\u00f3prio progresso. N\\u00e3o inclua edital de exemplo.\\n\\n" +
+      "REQUISITOS T\\u00c9CNICOS\\n" +
+      "- Um \\u00fanico arquivo .html. Scripts externos s\\u00f3 de https://cdn.tailwindcss.com/3.4.17 (Tailwind) e, para ler PDF, https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/. Nada de imagens externas: desenhos em SVG inline.\\n" +
+      "- Salvar tudo em localStorage, em uma chave s\\u00f3, sempre dentro de try/catch. Se o salvamento falhar, mostrar uma faixa vermelha no topo avisando para exportar um backup. Se o dado salvo estiver corrompido, guardar uma c\\u00f3pia em outra chave antes de recome\\u00e7ar. Se outra aba alterar os dados, recarregar o estado.\\n" +
+      "- N\\u00e3o usar alert(), confirm() nem prompt(). Avisos e confirma\\u00e7\\u00f5es aparecem dentro da pr\\u00f3pria p\\u00e1gina.\\n" +
+      "- Responsivo, sem rolagem lateral em tela de 375 px. No celular, o menu vira uma barra horizontal no topo e o \\u00edcone de Dashboard some dessa barra (o avatar j\\u00e1 leva a ele). Em telas pequenas, remover desfoque (backdrop-filter) e anima\\u00e7\\u00f5es pesadas.\\n" +
+      "- A data de hoje deve se atualizar sozinha se a aba ficar aberta de um dia para o outro (ao voltar o foco na aba).\\n" +
+      "- Meta viewport com viewport-fit=cover e respeito \\u00e0s \\u00e1reas seguras do celular. Acess\\u00edvel: bot\\u00f5es reais, foco vis\\u00edvel, aria-pressed nos bot\\u00f5es de escolha.\\n" +
+      "- Teste o resultado num navegador antes de entregar, em tela de computador e de celular, e corrija qualquer erro de console.\\n\\n" +
+      "VISUAL\\n" +
+      "- Tema escuro por padr\\u00e3o, com bot\\u00e3o de modo claro. Fundo em degrad\\u00ea azul-marinho com brilhos azul, rosa-acinzentado e vermelho-alaranjado. Cart\\u00f5es transl\\u00facidos com borda clara (estilo vidro). Roxo (violet-600) como cor de destaque. Cart\\u00f5es de m\\u00e9tricas em amarelo, verde-lim\\u00e3o, lil\\u00e1s e laranja-claro com texto escuro.\\n" +
+      "- Fonte Inter. T\\u00edtulos do Dashboard em negrito. O t\\u00edtulo do pomar em Georgia it\\u00e1lico.\\n" +
+      "- Todas as cores ficam em vari\\u00e1veis CSS, com vers\\u00e3o para o modo claro.\\n\\n" +
+      "ESTRUTURA DE DADOS\\n" +
+      "- Lista de editais. Cada edital tem: nome, disciplinas (com nome e bloco opcional) e assuntos. Cada assunto tem n\\u00famero (como no edital, ex.: 4.1), texto exato do edital, etiqueta opcional (NOVO ou ATUALIZADO) e uma chave \\u00fanica \\\"\\u00edndiceDaDisciplina|n\\u00famero\\\". Se o mesmo n\\u00famero se repetir na mesma disciplina, acrescentar \\\"~2\\\", \\\"~3\\\" \\u00e0 chave para n\\u00e3o dividir o progresso.\\n" +
+      "- Por edital: status e marca\\u00e7\\u00e3o de cada assunto, anota\\u00e7\\u00f5es e caderno de erros de cada assunto, registro de horas e anota\\u00e7\\u00f5es por dia, metas, hist\\u00f3rico de estudos e a lista do dia do Jardim.\\n" +
+      "- Perfil global: nome, cargo/objetivo e foto (redimensionar a foto para 256x256 antes de salvar), al\\u00e9m do tema.\\n\\n" +
+      "TELA INICIAL SEM EDITAL\\n" +
+      "Mensagem de boas-vindas curta e bot\\u00e3o grande \\\"Importar meu primeiro edital\\\". Todas as outras abas ficam desabilitadas ou mostram esse mesmo convite at\\u00e9 existir um edital.\\n\\n" +
+      "ABAS (menu lateral no computador, barra no topo no celular; cada uma com \\u00edcone): Dashboard, Disciplinas, Registrar estudo, Jardim de revis\\u00f5es, Tracker e Editais. No topo de todas as telas ficam o seletor do edital ativo e o bot\\u00e3o de modo claro/escuro. No menu ficam tamb\\u00e9m os bot\\u00f5es de exportar e importar backup.\\n\\n" +
+      "1. DASHBOARD\\n" +
+      "- Perfil edit\\u00e1vel: foto, nome e cargo/objetivo, salvos ao sair do campo. Bot\\u00e3o \\\"Alterar foto\\\" e, ao lado, um bot\\u00e3o \\\"Remover\\\" que s\\u00f3 aparece quando j\\u00e1 existe foto.\\n" +
+      "- Gr\\u00e1fico de horas estudadas (anel colorido com o texto \\\"Total de horas\\\" no centro).\\n" +
+      "- Porcentagem \\\"Edital conclu\\u00eddo\\\", com barra e contagem \\\"X de Y assuntos\\\".\\n" +
+      "- Progresso por bloco e por disciplina.\\n" +
+      "- Quatro cart\\u00f5es: Streak (dias seguidos), Dias estudados, Dom\\u00ednio m\\u00e9dio (m\\u00e9dia dos status) e \\\"A revisar\\\" (assuntos com dificuldade).\\n" +
+      "- \\\"Status dos t\\u00f3picos\\\": barra com a divis\\u00e3o dos assuntos por status e legenda (N\\u00e3o iniciado, Teoria lida / Em andamento, Precisa revisar / Dificuldade, Dominado / Fazendo quest\\u00f5es).\\n\\n" +
+      "2. DISCIPLINAS\\n" +
+      "- Lista lateral de disciplinas agrupadas por bloco, com a porcentagem de cada uma. No celular, bot\\u00e3o \\\"Disciplinas\\\" para abrir essa lista.\\n" +
+      "- Ao abrir uma disciplina: cart\\u00f5es de Progresso, Horas estudadas, Dom\\u00ednio m\\u00e9dio e Streak, e filtros Todos / Pendentes / Revisar / Dominados.\\n" +
+      "- Checklist com os assuntos exatamente como no edital, sem resumir, respeitando a hierarquia (1, 1.1, 1.2). Cada assunto tem caixa de marcar e um seletor de status com quatro op\\u00e7\\u00f5es: \\\"N\\u00e3o iniciado\\\", \\\"Teoria lida / Em andamento\\\", \\\"Precisa revisar / Dificuldade\\\" e \\\"Dominado / Fazendo quest\\u00f5es\\\". Marcar o assunto como conclu\\u00eddo muda o status junto.\\n" +
+      "- Etiquetas ao lado do texto do assunto: \\\"NOVO\\\" (\\u00e2mbar) e \\\"ATUALIZADO\\\" (verde), quando o edital as trouxer.\\n" +
+      "- Clicar num assunto abre o painel lateral \\\"Anota\\u00e7\\u00f5es e Caderno de Erros\\\", com dois campos separados: \\\"Anota\\u00e7\\u00f5es (resumos, artigos, links)\\\" e \\\"Caderno de erros\\\". Os dois s\\u00e3o salvos automaticamente por assunto.\\n\\n" +
+      "3. REGISTRAR ESTUDO\\n" +
+      "- Escolher disciplina, assunto (texto do edital), data (n\\u00e3o pode ser futura; padr\\u00e3o hoje) e como est\\u00e1: Com dificuldade (revisar em 1 dia), Mais ou menos (3 dias), Bom (5 dias), \\u00d3timo (10 dias), Excelente (15 dias). Bot\\u00e3o \\\"Salvar estudo\\\".\\n" +
+      "- Ao salvar: o assunto vira estudado, o status do checklist \\u00e9 atualizado (dificuldade e mais ou menos = Precisa revisar; bom = Teoria lida/Em andamento; \\u00f3timo e excelente = Dominado), a data da pr\\u00f3xima revis\\u00e3o \\u00e9 calculada e o dia conta como estudado no Tracker (caixa \\\"Dia estudado\\\" marcada sozinha). Mensagem de confirma\\u00e7\\u00e3o com a data da pr\\u00f3xima revis\\u00e3o.\\n" +
+      "- Se a data escolhida for anterior ao \\u00faltimo estudo do assunto, s\\u00f3 entra no hist\\u00f3rico e a data de revis\\u00e3o n\\u00e3o muda.\\n" +
+      "- Hist\\u00f3rico dos \\u00faltimos 50 registros, com bot\\u00e3o \\\"Apagar registro\\\" apenas no registro mais recente de cada assunto. Apagar restaura o estado anterior do assunto e desfaz a marca\\u00e7\\u00e3o do dia se n\\u00e3o sobrou outro estudo nele.\\n\\n" +
+      "4. JARDIM DE REVIS\\u00d5ES\\n" +
+      "- Mostrar no topo o \\\"Meu pomar\\\" e, abaixo, a lista de revis\\u00f5es do dia.\\n" +
+      "- S\\u00f3 entram assuntos que o usu\\u00e1rio j\\u00e1 estudou. Nunca assuntos novos.\\n" +
+      "- Toda revis\\u00e3o vencida (data de revis\\u00e3o de hoje ou anterior) aparece, mesmo que passe de 3. Ordem: primeiro os de n\\u00edvel mais baixo, depois os mais atrasados. Se houver menos de 3, completar at\\u00e9 3 com os assuntos estudados mais pr\\u00f3ximos de vencer, marcados como \\\"Adiantada\\\". Assuntos registrados hoje s\\u00f3 voltam a partir de amanh\\u00e3. Assuntos marcados como estudados sem data entram s\\u00f3 como complemento, com a frase \\\"Marcado como estudado, sem data registrada\\\".\\n" +
+      "- A lista do dia fica salva e n\\u00e3o muda se a p\\u00e1gina for recarregada. Itens que deixam de existir s\\u00e3o removidos sem quebrar. Se n\\u00e3o houver nada, mostrar uma mensagem simples.\\n" +
+      "- Cada cart\\u00e3o mostra disciplina, n\\u00famero e texto do assunto, o motivo (\\u00c9 hoje, Atrasada desde dd/mm, Adiantada) e o \\u00faltimo n\\u00edvel. Abaixo, \\\"Depois de revisar, como voc\\u00ea est\\u00e1?\\\" com os cinco n\\u00edveis. Ao clicar, criar um registro de estudo igual ao da aba Registrar estudo, com data de hoje, atualizar a pr\\u00f3xima revis\\u00e3o e trocar o vasinho por uma planta florida. Bot\\u00e3o \\\"Desfazer\\\" no cart\\u00e3o. Clique duplo n\\u00e3o pode gerar dois registros.\\n" +
+      "- Bot\\u00e3o \\\"Registrar estudo\\\" no fim da lista.\\n" +
+      "- Meu pomar: SVG em perspectiva isom\\u00e9trica, estilo ilustra\\u00e7\\u00e3o (sem imitar nenhum site). Terreno em tiles roxos com lateral escura. Cada assunto estudado \\u00e9 uma \\u00e1rvore, no m\\u00e1ximo 64, come\\u00e7ando pelas do centro. Tamanho e cor pelo n\\u00edvel: com dificuldade pequena e laranja, mais ou menos e bom azul, \\u00f3timo e excelente grandes e verde. Marcador rosa com gota d'\\u00e1gua = regar hoje. Frutos rosa = j\\u00e1 regada hoje. Clicar ou apertar Enter numa \\u00e1rvore leva ao cart\\u00e3o dela; se n\\u00e3o estiver na lista do dia, abre o assunto na disciplina. Ao lado (embaixo no celular): medidor semicircular \\\"Pomar em dia\\\" (% dos assuntos estudados que n\\u00e3o est\\u00e3o pendentes) e gr\\u00e1fico de barras \\\"Estudos em 7 dias\\\", com o dia de hoje destacado. Legenda curta explicando marcador, frutos e tamanho. O pomar usa as mesmas cores e fundo de vidro do resto do site, nunca cores soltas.\\n\\n" +
+      "5. TRACKER\\n" +
+      "- Calend\\u00e1rio mensal com navega\\u00e7\\u00e3o entre meses. Dias estudados ficam destacados; hoje com contorno.\\n" +
+      "- Clicar num dia abre o painel do dia: caixa \\\"Dia estudado\\\" (marcar e desmarcar), campo de horas estudadas e campo \\\"Mini anota\\u00e7\\u00f5es\\\" (placeholder: \\\"O que voc\\u00ea estudou, pend\\u00eancias, lembretes\\\").\\n" +
+      "- Registrar estudo (aba Registrar estudo ou Jardim) marca \\\"Dia estudado\\\" sozinho.\\n" +
+      "- Cart\\u00f5es: Streak, Dias ativos no m\\u00eas e Horas totais.\\n" +
+      "- \\\"Lista do m\\u00eas\\\" com os registros do m\\u00eas (mensagem \\\"Nenhum registro neste m\\u00eas.\\\" quando vazio) e campo de meta di\\u00e1ria (\\\"meta/dia (h)\\\").\\n" +
+      "- Vis\\u00e3o anual com um quadradinho por dia, estilo mapa de contribui\\u00e7\\u00f5es.\\n\\n" +
+      "6. EDITAIS\\n" +
+      "- Lista dos editais com o ativo destacado. Cada edital tem bot\\u00f5es \\\"Abrir\\\" (torna o edital ativo), renomear e excluir (com confirma\\u00e7\\u00e3o dentro da p\\u00e1gina).\\n" +
+      "- Bot\\u00e3o \\\"Importar novo edital\\\": campo de nome, \\u00e1rea para colar o edital verticalizado, op\\u00e7\\u00e3o \\\"Enviar PDF ou texto\\\" (ler PDF com pdf.js; funciona s\\u00f3 com PDF de texto, n\\u00e3o escaneado; aviso claro se falhar) e bot\\u00e3o \\\"Salvar edital\\\". Mostrar uma pr\\u00e9via com as disciplinas e a quantidade de assuntos detectados antes de salvar.\\n" +
+      "- Regras de leitura do edital:\\n" +
+      "  - Disciplina: linha de t\\u00edtulo sem numera\\u00e7\\u00e3o, seguida de itens numerados.\\n" +
+      "  - Numera\\u00e7\\u00f5es aceitas: 1, 1.1, 1.1.1, 1) e 1.1).\\n" +
+      "  - Itens com a), b), c) viram subitens do item anterior.\\n" +
+      "  - Bloco: linha que come\\u00e7a com Bloco, M\\u00f3dulo, Grupo ou Parte.\\n" +
+      "  - Linha sem n\\u00famero no meio de um item continua o item anterior.\\n" +
+      "  - NOVO ou ATUALIZADO no fim da linha vira etiqueta e sai do texto do assunto.\\n" +
+      "  - PDF em duas colunas: ler a coluna da esquerda e depois a da direita.\\n" +
+      "  - Manter o texto de cada assunto exatamente como veio no edital.\\n" +
+      "- Mostrar o texto \\\"Formato reconhecido\\\" num bloco que o usu\\u00e1rio abre e fecha, explicando essas regras. Se nada for reconhecido, explicar o formato esperado em vez de falhar em sil\\u00eancio.\\n\\n" +
+      "BACKUP\\n" +
+      "- Bot\\u00e3o de exportar (baixa o arquivo backup-estudos.json) e bot\\u00e3o de importar. Ao importar, validar que o arquivo tem a estrutura esperada. Se for inv\\u00e1lido, mostrar faixa vermelha na p\\u00e1gina e manter os dados atuais. Nunca apagar dados por causa de um arquivo errado.\\n" +
+      "- Se for publicado como p\\u00e1gina no Claude, usar o recurso de download dele para exportar (claude.use(\\\"downloads\\\")), com o download comum como reserva.\\n\\n" +
+      "CHECAGEM FINAL\\n" +
+      "Antes de entregar, simule 400 dias seguidos de uso: o Jardim deve sempre ter pelo menos 3 itens quando houver 3 ou mais assuntos estudados, sem repetir assunto no mesmo dia. Teste: registrar, revisar, desfazer, apagar registro, trocar de edital, recarregar a p\\u00e1gina, importar backup v\\u00e1lido e inv\\u00e1lido, e importar um edital colado em texto com blocos, itens a), b) e etiquetas NOVO/ATUALIZADO. Corrija o que falhar.\""
+    );
+
+    // =========================================================================
+    // INICIALIZAÇÃO DA INTERFACE E CÁLCULO DE MÉTRICAS
+    // =========================================================================
+    document.addEventListener("DOMContentLoaded", () => {
+      // Calcula estatísticas exatas em UTF-8
+      const encoder = new TextEncoder();
+      const byteLength = encoder.encode(RAW_FILE_CONTENT).length;
+      const charCount = RAW_FILE_CONTENT.length;
+      const lineCount = RAW_FILE_CONTENT.split("\n").length;
+
+      document.getElementById("statChars").textContent = charCount.toLocaleString("pt-BR");
+      document.getElementById("statLines").textContent = lineCount.toLocaleString("pt-BR");
+      document.getElementById("statSize").textContent = (byteLength / 1024).toFixed(2).replace(".", ",") + " KB";
+
+      // Preenche pré-visualização e buffer de cópia
+      document.getElementById("filePreviewContent").textContent = RAW_FILE_CONTENT;
+      document.getElementById("hiddenCopyBuffer").value = RAW_FILE_CONTENT;
+
+      // Configura o link fallback Data URI UTF-8
+      try {
+        const dataUri = "data:text/plain;charset=utf-8," + encodeURIComponent(RAW_FILE_CONTENT);
+        const fallbackEl = document.getElementById("btnFallbackLink");
+        fallbackEl.href = dataUri;
+        fallbackEl.setAttribute("download", FILE_NAME);
+      } catch (err) {
+        console.warn("Não foi possível preparar o Data URI:", err);
+      }
+    });
+
+    // =========================================================================
+    // SISTEMA DE FEEDBACK VISUAL (SUBSTITUI ALERT)
+    // =========================================================================
+    let toastTimer = null;
+
+    function showToast(type, title, desc) {
+      const toast = document.getElementById("statusToast");
+      const icon = document.getElementById("statusIcon");
+      const titleEl = document.getElementById("statusTitle");
+      const descEl = document.getElementById("statusDesc");
+
+      if (toastTimer) clearTimeout(toastTimer);
+
+      toast.className = "rounded-xl p-4 border text-sm flex items-start gap-3 transition-all duration-200";
+      
+      if (type === "success") {
+        toast.classList.add("bg-emerald-950/80", "border-emerald-500/40", "text-emerald-200");
+        icon.innerHTML = `<svg class="w-5 h-5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>`;
+      } else {
+        toast.classList.add("bg-amber-950/80", "border-amber-500/40", "text-amber-200");
+        icon.innerHTML = `<svg class="w-5 h-5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`;
+      }
+
+      titleEl.textContent = title;
+      descEl.textContent = desc;
+      toast.classList.remove("hidden");
+
+      toastTimer = setTimeout(hideToast, 6500);
+    }
+
+    function hideToast() {
+      document.getElementById("statusToast").classList.add("hidden");
+    }
+
+    // =========================================================================
+    // DOWNLOAD DIRETO VIA BLOB / URL.createObjectURL
+    // =========================================================================
+    document.getElementById("btnDownload").addEventListener("click", () => {
+      try {
+        // Cria Blob UTF-8 limpo (preservando exatidão byte a byte)
+        const blob = new Blob([RAW_FILE_CONTENT], { type: "text/plain;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = FILE_NAME;
+        link.style.display = "none";
+
+        document.body.appendChild(link);
+        link.click();
+
+        // Limpeza segura após disparo do clique
+        setTimeout(() => {
+          document.body.removeChild(link);
+          URL.revokeObjectURL(url);
+        }, 1500);
+
+        showToast(
+          "success",
+          "Download iniciado!",
+          `O arquivo "${FILE_NAME}" foi enviado para a pasta de downloads do seu dispositivo.`
+        );
+      } catch (error) {
+        console.error("Erro no download via Blob:", error);
+        showToast(
+          "warning",
+          "Bloqueio detectado no navegador",
+          "Tente usar o botão 'Link Alternativo (Data URI)' ou 'Copiar Texto Completo' logo abaixo."
+        );
+      }
+    });
+
+    // =========================================================================
+    // CÓPIA PARA ÁREA DE TRANSFERÊNCIA (COM FALLBACK PARA WEBVIEW / IFRAME)
+    // =========================================================================
+    document.getElementById("btnCopy").addEventListener("click", async () => {
+      const btnText = document.getElementById("btnCopyText");
+      const originalText = btnText.textContent;
+
+      let copied = false;
+
+      // Tentativa 1: API moderna Clipboard
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(RAW_FILE_CONTENT);
+          copied = true;
+        } catch (err) {
+          copied = false;
+        }
+      }
+
+      // Tentativa 2: Fallback clássico execCommand('copy') para iFrames / celulares antigos
+      if (!copied) {
+        try {
+          const buffer = document.getElementById("hiddenCopyBuffer");
+          buffer.classList.remove("sr-only");
+          buffer.value = RAW_FILE_CONTENT;
+          buffer.select();
+          buffer.setSelectionRange(0, buffer.value.length);
+          copied = document.execCommand("copy");
+          buffer.classList.add("sr-only");
+        } catch (err) {
+          copied = false;
+        }
+      }
+
+      if (copied) {
+        btnText.textContent = "Texto Copiado!";
+        showToast(
+          "success",
+          "Conteúdo copiado com sucesso!",
+          "Todo o texto do arquivo já está na sua área de transferência pronto para colar."
+        );
+        setTimeout(() => {
+          btnText.textContent = originalText;
+        }, 2500);
+      } else {
+        showToast(
+          "warning",
+          "Não foi possível copiar automaticamente",
+          "Abra a 'Pré-visualizar conteúdo' abaixo, toque sobre o texto e selecione 'Copiar'."
+        );
+      }
+    });
+
+    // =========================================================================
+    // EXPANSÃO DA PRÉ-VISUALIZAÇÃO DO CONTEÚDO
+    // =========================================================================
+    document.getElementById("btnTogglePreview").addEventListener("click", function () {
+      const container = document.getElementById("previewContainer");
+      const chevron = document.getElementById("previewChevron");
+      const isExpanded = this.getAttribute("aria-expanded") === "true";
+
+      if (isExpanded) {
+        container.classList.add("hidden");
+        chevron.classList.remove("rotate-180");
+        this.setAttribute("aria-expanded", "false");
+      } else {
+        container.classList.remove("hidden");
+        chevron.classList.add("rotate-180");
+        this.setAttribute("aria-expanded", "true");
+      }
+    });
+  </script>
+</body>
+</html>
